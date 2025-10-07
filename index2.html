@@ -5,28 +5,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock,Paper and Scissor</title>
-    <style></style>
+    <style>
+        body {
+            background-color: rgb(25, 25, 25);
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        button {
+
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        img {
+            height: 100px;
+            width: 100px;
+            border-radius: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
-    <p>Rock Paper Scissors</p>
+    <p class="title">Rock Paper Scissors</p>
     <button onclick=" 
     playerMove='Rock';
     valueChecker();
-    ">Rock</button>
+    "><img src="fist.png" alt=""></button>
 
     <button onclick=" 
     playerMove='Paper';
     valueChecker();
-    ">Paper</button>
+    "><img src="hand-paper.png" alt=""></button>
 
     <button onclick=" 
     playerMove='Scissors';
     valueChecker();
-     ">Scissors </button>
+     "><img src="scissors.png" alt=""></button>
 
-    
+
     <button onclick=" score.win=0;
     score.lose=0;
     score.tie=0;
@@ -35,9 +61,13 @@
     ">Reset</button>
 
     <p class="js-score"></p>
+    <p class="js-result"></p>
+    <p class="js-move"></p>
+    
 
 
     <script>
+
         const score = JSON.parse(localStorage.getItem('score')) || {
             win: 0,
             lose: 0,
@@ -45,7 +75,9 @@
         };
 
         updateScoreElement();
-    
+
+
+
         let playerMove = '';
 
         function valueChecker() {
@@ -91,8 +123,13 @@
 
             updateScoreElement();
 
+            let jsMove = document.querySelector('.js-move');
+            jsMove.innerHTML = `You picked ${playerMove} , computer picked ${computerMove} .`
 
-           
+            let jsResult = document.querySelector('.js-result');
+            jsResult.innerHTML = result;    
+
+
 
         }
         function updateScoreElement() {
@@ -113,6 +150,7 @@
                 computerMove = 'Scissor'
             }
         }
+
     </script>
 </body>
 
